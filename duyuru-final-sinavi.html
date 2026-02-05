@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Sınavı Duyurusu - BIL101</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary-color: #1a237e;
+            --secondary-color: #283593;
+            --accent-color: #2962ff;
+            --text-color: #2c3e50;
+            --bg-light: #f5f7fa;
+            --bg-white: #ffffff;
+            --danger-color: #e74c3c;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            line-height: 1.7;
+            background-color: var(--bg-light);
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+            font-size: 1.4rem;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            padding: 8px 15px !important;
+        }
+
+        .announcement-header {
+            background: linear-gradient(135deg, var(--danger-color) 0%, #c0392b 100%);
+            padding: 60px 0;
+            margin-bottom: 40px;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            color: white;
+        }
+
+        .announcement-title {
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .announcement-meta {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .info-card {
+            background: var(--bg-white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .important-note {
+            background: rgba(231, 76, 60, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid rgba(231, 76, 60, 0.2);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 30px 0;
+        }
+
+        .timeline-item {
+            padding: 20px;
+            background: var(--bg-white);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            position: relative;
+            border-left: 3px solid var(--accent-color);
+            margin-left: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            border: 4px solid var(--bg-white);
+            box-shadow: 0 0 0 3px var(--accent-color);
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 40px;
+            border-radius: 20px;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .contact-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .contact-btn:hover {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 30px 0;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigasyon -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="akademik-websitesi.html">Doç. Dr. Polat ŞENDURUR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="akademik-websitesi.html">Ana Sayfa</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Duyuru Başlığı -->
+    <header class="announcement-header">
+        <div class="container">
+            <span class="badge bg-danger mb-3">Önemli Duyuru</span>
+            <h1 class="announcement-title">BIL101 Final Sınavı</h1>
+            <div class="announcement-meta">
+                <i class="fas fa-calendar-alt me-2"></i> Sınav Tarihi: 20 Mayıs 2024
+                <span class="mx-3">|</span>
+                <i class="fas fa-clock me-2"></i> Saat: 14:00
+            </div>
+        </div>
+    </header>
+
+    <!-- Ana İçerik -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <!-- Sınav Bilgileri -->
+                <div class="info-card">
+                    <h2>Sınav Bilgileri</h2>
+                    <ul class="list-unstyled mt-4">
+                        <li class="mb-3"><i class="fas fa-map-marker-alt me-2"></i> <strong>Sınav Yeri:</strong> A Blok - 101 Nolu Sınıf</li>
+                        <li class="mb-3"><i class="fas fa-clock me-2"></i> <strong>Süre:</strong> 120 Dakika</li>
+                        <li class="mb-3"><i class="fas fa-book me-2"></i> <strong>Sınav Türü:</strong> Yazılı Sınav</li>
+                        <li class="mb-3"><i class="fas fa-percentage me-2"></i> <strong>Sınav Ağırlığı:</strong> %60</li>
+                    </ul>
+
+                    <div class="important-note">
+                        <h5><i class="fas fa-exclamation-triangle me-2"></i> Önemli Not</h5>
+                        <p class="mb-0">Sınava girerken öğrenci kimlik kartınızı yanınızda bulundurmanız zorunludur. Sınavda hesap makinesi kullanımına izin verilmektedir.</p>
+                    </div>
+                </div>
+
+                <!-- Sınav İçeriği -->
+                <div class="info-card">
+                    <h3>Sınav İçeriği</h3>
+                    <p>Final sınavı aşağıdaki konuları kapsamaktadır:</p>
+                    <ul>
+                        <li>Hafta 8-14 arası tüm konular</li>
+                        <li>Uygulama örnekleri</li>
+                        <li>Laboratuvar çalışmaları</li>
+                        <li>Ödev kapsamındaki konular</li>
+                    </ul>
+                </div>
+
+                <!-- Zaman Çizelgesi -->
+                <div class="timeline">
+                    <h3 class="mb-4">Sınav Günü Programı</h3>
+                    <div class="timeline-item">
+                        <h5>13:30</h5>
+                        <p class="mb-0">Sınav salonuna giriş başlangıcı</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h5>13:50</h5>
+                        <p class="mb-0">Sınav salonuna son giriş</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h5>14:00</h5>
+                        <p class="mb-0">Sınavın başlaması</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h5>16:00</h5>
+                        <p class="mb-0">Sınavın bitişi</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Yan Bölüm -->
+            <div class="col-lg-4">
+                <!-- İletişim Bilgileri -->
+                <div class="contact-section">
+                    <h4 class="mb-4">İletişim</h4>
+                    <p>Sınavla ilgili sorularınız için:</p>
+                    <div class="d-flex flex-column gap-3">
+                        <a href="mailto:polat.sendurur@omu.edu.tr" class="contact-btn">
+                            <i class="fas fa-envelope"></i>
+                            E-posta Gönder
+                        </a>
+                        <a href="#" class="contact-btn">
+                            <i class="fas fa-comments"></i>
+                            Ofis Saatleri
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hatırlatmalar -->
+                <div class="info-card">
+                    <h4>Hatırlatmalar</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-3"><i class="fas fa-check me-2 text-success"></i> Öğrenci kimlik kartı</li>
+                        <li class="mb-3"><i class="fas fa-check me-2 text-success"></i> Kalem ve silgi</li>
+                        <li class="mb-3"><i class="fas fa-check me-2 text-success"></i> Hesap makinesi</li>
+                        <li class="mb-3"><i class="fas fa-times me-2 text-danger"></i> Cep telefonu</li>
+                        <li class="mb-3"><i class="fas fa-times me-2 text-danger"></i> Akıllı saat</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-0">&copy; 2024 Doç. Dr. Polat ŞENDURUR. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+</body>
+</html>

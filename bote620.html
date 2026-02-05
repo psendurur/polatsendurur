@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BÖTE620 - Bilimsel Araştırma Yöntemleri ve Etik</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--primary-color);
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand, .nav-link {
+            color: white !important;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        .course-header {
+            background-color: #f8f9fa;
+            padding: 40px 0;
+            margin-bottom: 30px;
+        }
+
+        .course-content {
+            margin-bottom: 40px;
+        }
+
+        .week-card {
+            border-left: 3px solid var(--accent-color);
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .resource-card {
+            border: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .download-btn {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .download-btn:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigasyon -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="akademik-websitesi.html">Doç. Dr. Polat ŞENDURUR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="akademik-websitesi.html#home">Ana Sayfa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="akademik-websitesi.html#courses">Dersler</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Ders Başlığı -->
+    <header class="course-header">
+        <div class="container">
+            <span class="badge bg-primary mb-2">Lisansüstü</span>
+            <h1 class="section-title">BÖTE620 - Bilimsel Araştırma Yöntemleri ve Etik</h1>
+            <div class="row">
+                <div class="col-md-8">
+                    <p class="lead">Bu ders, bilimsel araştırma süreçleri, araştırma yöntemleri, etik kurallar ve akademik yazım teknikleri hakkında temel bilgi ve becerileri kazandırmayı amaçlamaktadır.</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5><i class="fas fa-info-circle"></i> Ders Bilgileri</h5>
+                            <ul class="list-unstyled">
+                                <li><strong>Dönem:</strong> Güz</li>
+                                <li><strong>Kredi:</strong> 3</li>
+                                <li><strong>Ders Saati:</strong> 3</li>
+                                <li><strong>Önkoşul:</strong> Yok</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Ders İçeriği -->
+    <section class="course-content">
+        <div class="container">
+            <h2 class="section-title">Ders İçeriği</h2>
+            
+            <!-- Haftalık Program -->
+            <div class="weeks mb-5">
+                <div class="week-card">
+                    <h4>Hafta 1: Bilimsel Araştırmalara Giriş</h4>
+                    <p>Konu 1: Bilimsel araştırmanın temelleri ve önemi</p>
+                    <p>Konu 2: Bilim felsefesi ve araştırma paradigmaları</p>
+                    <div class="video-section mb-3">
+                        <h5 class="mb-3"><i class="fas fa-video"></i> Ders Videosu</h5>
+                        <div class="ratio ratio-16x9 mb-3">
+                            <iframe src="https://drive.google.com/file/d/VIDEO_ID/preview" allowfullscreen allow="autoplay" class="rounded"></iframe>
+                        </div>
+                        <a href="#" class="download-btn"><i class="fab fa-google-drive"></i> Drive'da Aç</a>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 2: Araştırma Probleminin Belirlenmesi</h4>
+                    <p>Konu 1: Problem cümlesi oluşturma teknikleri</p>
+                    <p>Konu 2: Araştırma soruları ve hipotezler</p>
+                    <div class="video-section mb-3">
+                        <h5 class="mb-3"><i class="fas fa-video"></i> Ders Videosu</h5>
+                        <div class="ratio ratio-16x9 mb-3">
+                            <iframe src="https://drive.google.com/file/d/VIDEO_ID/preview" allowfullscreen allow="autoplay" class="rounded"></iframe>
+                        </div>
+                        <a href="#" class="download-btn"><i class="fab fa-google-drive"></i> Drive'da Aç</a>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 3: Literatür Taraması</h4>
+                    <p>Konu 1: Akademik kaynakların taranması</p>
+                    <p>Konu 2: Literatür özeti yazma teknikleri</p>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 4: Araştırma Yöntemleri I</h4>
+                    <p>Konu 1: Nicel araştırma yöntemleri</p>
+                    <p>Konu 2: Deneysel desenler</p>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 5: Araştırma Yöntemleri II</h4>
+                    <p>Konu 1: Nitel araştırma yöntemleri</p>
+                    <p>Konu 2: Durum çalışmaları</p>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 6: Örnekleme Yöntemleri</h4>
+                    <p>Konu 1: Olasılıklı örnekleme</p>
+                    <p>Konu 2: Olasılıklı olmayan örnekleme</p>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 7: Veri Toplama Araçları</h4>
+                    <p>Konu 1: Anket geliştirme</p>
+                    <p>Konu 2: Görüşme teknikleri</p>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 8: Ara Sınav Haftası</h4>
+                    <p>Ara sınav ve değerlendirme</p>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 9: Nicel Veri Analizi</h4>
+                    <p>Konu 1: Betimsel istatistikler</p>
+                    <p>Konu 2: Çıkarımsal istatistikler</p>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 10: Nitel Veri Analizi</h4>
+                    <p>Konu 1: Kodlama teknikleri</p>
+                    <p>Konu 2: Tema oluşturma</p>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 11: Araştırma Etiği</h4>
+                    <p>Konu 1: Etik ilkeler ve kurallar</p>
+                    <p>Konu 2: İntihal ve akademik dürüstlük</p>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 12: Akademik Yazım</h4>
+                    <p>Konu 1: APA formatı</p>
+                    <p>Konu 2: Makale yazım teknikleri</p>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 13: Araştırma Raporlama</h4>
+                    <p>Konu 1: Rapor formatı ve bölümleri</p>
+                    <p>Konu 2: Bulguların sunumu</p>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 14: Final Projesi Sunumları</h4>
+                    <p>Konu 1: Proje sunumları</p>
+                    <p>Konu 2: Değerlendirme ve geri bildirim</p>
+                </div>
+            </div>
+
+            <!-- Değerlendirme -->
+            <h2 class="section-title">Değerlendirme</h2>
+            <div class="card mb-5">
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Ara Sınav
+                            <span class="badge bg-primary rounded-pill">30%</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Final Projesi
+                            <span class="badge bg-primary rounded-pill">40%</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Ödevler
+                            <span class="badge bg-primary rounded-pill">30%</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Kaynaklar -->
+            <h2 class="section-title">Kaynaklar</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card resource-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Temel Kaynaklar</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">• Araştırma Yöntemleri (Yazar, 2023)</li>
+                                <li class="mb-2">• Bilimsel Araştırma El Kitabı (Yazar, 2022)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card resource-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Yardımcı Kaynaklar</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">• Online Araştırma Kaynakları</li>
+                                <li class="mb-2">• Akademik Yazım Kılavuzu</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akademik Web Sitesi</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        /* Özel CSS Stilleri */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary-color: #2F3542;    /* Koyu Gri */
+            --secondary-color: #57606F;   /* Orta Gri */
+            --accent-color: #5352ED;      /* Canlı Mavi */
+            --text-color: #2C3A47;        /* Koyu Gri */
+            --bg-light: #F1F2F6;          /* Açık Gri */
+            --bg-white: #FFFFFF;          /* Beyaz */
+            --success-color: #2ED573;     /* Yeşil */
+            --danger-color: #FF4757;      /* Kırmızı */
+            --warning-color: #FFA502;     /* Turuncu */
+            --info-color: #70A1FF;        /* Açık Mavi */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            line-height: 1.7;
+            background-color: var(--bg-light);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            max-width: 1200px;
+            padding: 0 20px;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+            font-size: 1.4rem;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+            padding: 8px 15px !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        /* Dropdown Menü Stilleri */
+        .dropdown-menu {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-top: 10px;
+            min-width: 280px;
+        }
+
+        .dropdown-menu::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 20px;
+            width: 10px;
+            height: 10px;
+            background: var(--primary-color);
+            transform: rotate(45deg);
+        }
+
+        .dropdown-item {
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+            color: white;
+        }
+
+        .dropdown-divider {
+            border-color: rgba(255,255,255,0.1);
+            margin: 8px 0;
+        }
+
+        .dropdown-item .badge {
+            font-size: 0.8rem;
+            padding: 5px 8px;
+            font-weight: 500;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .profile-section {
+            background: linear-gradient(135deg, var(--bg-white) 0%, var(--bg-light) 100%);
+            padding: 60px 0;
+            margin-bottom: 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .profile-image {
+            max-width: 220px;
+            border-radius: 50%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 5px solid white;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+        }
+
+        .publication-item, .course-item {
+            border: none;
+            padding: 25px;
+            margin-bottom: 25px;
+            background-color: var(--bg-white);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .publication-item:hover, .course-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .download-btn {
+            background: var(--secondary-color);
+            color: rgba(255, 255, 255, 0.95);
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                45deg,
+                rgba(255,255,255,0.1) 0%,
+                rgba(255,255,255,0) 100%
+            );
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .download-btn:hover::before {
+            transform: translateX(100%);
+        }
+
+        .download-btn i {
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover i {
+            transform: translateX(3px);
+        }
+
+        section {
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--accent-color), transparent);
+            opacity: 0.1;
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 30px 0;
+            margin-top: 80px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, 
+                transparent 0%, 
+                rgba(255,255,255,0.2) 50%,
+                transparent 100%
+            );
+        }
+
+        .social-links a {
+            transition: all 0.3s ease;
+            opacity: 0.8;
+        }
+
+        .social-links a:hover {
+            opacity: 1;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Tasarım için Ek Stiller */
+        /* Slayder Stilleri */
+        .slider-section {
+            background: linear-gradient(135deg, var(--bg-white) 0%, var(--bg-light) 100%);
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .slider-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--bg-light));
+            pointer-events: none;
+        }
+
+        .announcement-card {
+            padding: 20px;
+        }
+
+        .carousel-item {
+            min-height: 400px;
+            padding: 20px 0;
+        }
+
+        .announcement-image {
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px 0 0 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .card {
+            border: none;
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            background: var(--bg-white);
+        }
+
+        .card:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-color) 100%);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.9;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .carousel-control-prev {
+            left: -25px;
+        }
+
+        .carousel-control-next {
+            right: -25px;
+        }
+
+        .carousel-control-prev:hover,
+        .carousel-control-next:hover {
+            opacity: 1;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-indicators {
+            bottom: -50px;
+        }
+
+        .carousel-indicators button {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin: 0 6px;
+            background-color: var(--accent-color);
+            opacity: 0.3;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-indicators button.active {
+            width: 12px;
+            height: 12px;
+            opacity: 1;
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-color) 100%);
+            box-shadow: 0 0 10px rgba(41, 98, 255, 0.3);
+        }
+
+        .badge {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .badge-graduate {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .badge-undergrad {
+            background: var(--info-color);
+            color: white;
+        }
+
+        .badge-announcement {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .badge-warning {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .badge-important {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .profile-image {
+                max-width: 150px;
+                margin-bottom: 20px;
+            }
+
+            .carousel-control-prev,
+            .carousel-control-next {
+                display: none;
+            }
+
+            .announcement-card {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigasyon Menüsü -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">Doç. Dr. Polat ŞENDURUR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Ana Sayfa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#cv">Özgeçmiş</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#publications">Yayınlar</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="coursesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Dersler
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="coursesDropdown">
+                            <li><a class="dropdown-item" href="bote620.html">
+                                <span class="badge bg-primary me-2">Lisansüstü</span>
+                                BÖTE620 - Bilimsel Araştırma
+                            </a></li>
+                            <li><a class="dropdown-item" href="egmb202.html">
+                                <span class="badge bg-info me-2">Lisans</span>
+                                EGMB202 - Öğretim Teknolojileri
+                            </a></li>
+                            <li><a class="dropdown-item" href="ebt101.html">
+                                <span class="badge bg-info me-2">Lisans</span>
+                                EBT101 - Temel BİT
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#courses">
+                                <i class="fas fa-th-list me-2"></i>Tüm Dersler
+                            </a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#materials">Ders Materyalleri</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Duyurular ve Dokümanlar Slayderi -->
+    <section class="slider-section py-4">
+        <div class="container">
+            <h2 class="section-title text-center mb-4">Duyurular ve Son Eklenen Dokümanlar</h2>
+            <div id="announcementSlider" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+                <!-- Slider Göstergeleri -->
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#announcementSlider" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#announcementSlider" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#announcementSlider" data-bs-slide-to="2"></button>
+                </div>
+                
+                <!-- Slider İçeriği -->
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="announcement-card">
+                            <div class="card border-0 shadow">
+                                <div class="row g-0">
+                                    <div class="col-md-6">
+                                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97" 
+                                             alt="Ders Notları" 
+                                             class="img-fluid announcement-image">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card-body">
+                                            <span class="badge badge-announcement mb-2">Yeni Doküman</span>
+                                            <h3>Veri Bilimi Ders Notları</h3>
+                                            <p class="text-muted">15 Mart 2024</p>
+                                            <p>Machine Learning konusundaki ders notları ve uygulama örnekleri yayınlanmıştır.</p>
+                                            <a href="duyuru-ders-notlari.html" class="download-btn">
+                                                <i class="fas fa-external-link-alt"></i> Detaylar
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item">
+                        <div class="announcement-card">
+                            <div class="card border-0 shadow">
+                                <div class="row g-0">
+                                    <div class="col-md-6">
+                                        <img src="https://images.unsplash.com/photo-1606326608606-aa0b62935f2b" 
+                                             alt="Final Sınavı" 
+                                             class="img-fluid announcement-image">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card-body">
+                                            <span class="badge badge-important mb-2">Önemli Duyuru</span>
+                                            <h3>Final Sınavı Tarihi</h3>
+                                            <p class="text-muted">12 Mart 2024</p>
+                                            <p>BIL101 dersi final sınavı 20 Mayıs 2024 tarihinde yapılacaktır.</p>
+                                            <a href="duyuru-final-sinavi.html" class="download-btn">
+                                                <i class="fas fa-external-link-alt"></i> Detaylar
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item">
+                        <div class="announcement-card">
+                            <div class="card border-0 shadow">
+                                <div class="row g-0">
+                                    <div class="col-md-6">
+                                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40" 
+                                             alt="Yeni Makale" 
+                                             class="img-fluid announcement-image">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card-body">
+                                            <span class="badge badge-announcement mb-2">Yeni Yayın</span>
+                                            <h3>Yeni Makalemiz Yayınlandı</h3>
+                                            <p class="text-muted">10 Mart 2024</p>
+                                            <p>"Yapay Zeka ve Etik" konulu makalemiz yayınlanmıştır.</p>
+                                            <a href="duyuru-yeni-yayin.html" class="download-btn">
+                                                <i class="fas fa-external-link-alt"></i> Detaylar
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slider Kontrolleri -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#announcementSlider" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                    <span class="visually-hidden">Önceki</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#announcementSlider" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                    <span class="visually-hidden">Sonraki</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dersler Bölümü -->
+    <section id="courses" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Dersler</h2>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="course-item h-100">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body d-flex flex-column">
+                                <div>
+                                    <span class="badge bg-primary mb-2">Lisansüstü</span>
+                                    <h4>BÖTE620</h4>
+                                    <h5 class="text-truncate" title="Bilimsel Araştırma Yöntemleri ve Etik">Bilimsel Araştırma Yöntemleri ve Etik</h5>
+                                    <p class="text-muted flex-grow-1" style="min-height: 4.8em;">
+                                        Bilimsel araştırma süreçleri, araştırma yöntemleri, etik kurallar ve 
+                                        akademik yazım teknikleri.
+                                    </p>
+                                </div>
+                                <div class="mt-auto">
+                                    <p><i class="fas fa-calendar-alt"></i> <strong>Dönem:</strong> Güz</p>
+                                    <div class="d-flex gap-2">
+                                        <a href="bote620.html" class="download-btn flex-grow-1 text-center px-3">
+                                            <i class="fas fa-external-link-alt me-2"></i> Ders Sayfası
+                                        </a>
+                                        <a href="#" class="download-btn px-4" style="min-width: 120px; text-align: center;">
+                                            <i class="fas fa-file-pdf me-2"></i> İzlence
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="course-item h-100">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body d-flex flex-column">
+                                <div>
+                                    <span class="badge bg-info mb-2">Lisans</span>
+                                    <h4>EGMB202</h4>
+                                    <h5 class="text-truncate" title="Öğretim Teknolojileri">Öğretim Teknolojileri</h5>
+                                    <p class="text-muted flex-grow-1" style="min-height: 4.8em;">
+                                        Modern öğretim teknolojileri, dijital öğrenme ortamları ve 
+                                        eğitimde teknoloji entegrasyonu.
+                                    </p>
+                                </div>
+                                <div class="mt-auto">
+                                    <p><i class="fas fa-calendar-alt"></i> <strong>Dönem:</strong> Bahar</p>
+                                    <div class="d-flex gap-2">
+                                        <a href="egmb202.html" class="download-btn flex-grow-1 text-center px-3">
+                                            <i class="fas fa-external-link-alt me-2"></i> Ders Sayfası
+                                        </a>
+                                        <a href="#" class="download-btn px-4" style="min-width: 120px; text-align: center;">
+                                            <i class="fas fa-file-pdf me-2"></i> İzlence
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="course-item h-100">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body d-flex flex-column">
+                                <div>
+                                    <span class="badge bg-info mb-2">Lisans</span>
+                                    <h4>EBT101</h4>
+                                    <h5 class="text-truncate" title="Temel Bilgi ve İletişim Teknolojileri Uygulamaları">Temel BİT Uygulamaları</h5>
+                                    <p class="text-muted flex-grow-1" style="min-height: 4.8em;">
+                                        Temel bilgisayar becerileri, ofis uygulamaları ve 
+                                        dijital iletişim araçlarının kullanımı.
+                                    </p>
+                                </div>
+                                <div class="mt-auto">
+                                    <p><i class="fas fa-calendar-alt"></i> <strong>Dönem:</strong> Güz</p>
+                                    <div class="d-flex gap-2">
+                                        <a href="ebt101.html" class="download-btn flex-grow-1 text-center px-3">
+                                            <i class="fas fa-external-link-alt me-2"></i> Ders Sayfası
+                                        </a>
+                                        <a href="#" class="download-btn px-4" style="min-width: 120px; text-align: center;">
+                                            <i class="fas fa-file-pdf me-2"></i> İzlence
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Özgeçmiş Bölümü -->
+    <section id="cv" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Özgeçmiş</h2>
+            <div class="row">
+                <div class="col-md-12">
+                    <h3>Eğitim</h3>
+                    <div class="publication-item">
+                        <p><strong>Doktora</strong> - Orta Doğu Teknik Üniversitesi (2005-2012)</p>
+                        <p>Fen Bilimleri Enstitüsü, Bilgisayar ve Öğretim Teknolojileri Eğitimi</p>
+                    </div>
+                    <div class="publication-item">
+                        <p><strong>Lisans</strong> - Orta Doğu Teknik Üniversitesi (1999-2004)</p>
+                        <p>Eğitim Fakültesi, Bilgisayar ve Öğretim Teknolojileri Eğitimi Bölümü</p>
+                    </div>
+                    
+                    <h3 class="mt-4">Akademik ve İdari Görevler</h3>
+                    <div class="publication-item">
+                        <p><strong>Doçent Dr.</strong> - Ondokuz Mayıs Üniversitesi</p>
+                        <p>Eğitim Fakültesi, Bilgisayar ve Öğretim Teknolojileri Eğitimi Bölümü</p>
+                    </div>
+                    <div class="publication-item">
+                        <p><strong>Merkez Müdür Yardımcısı</strong> (2020-Devam)</p>
+                        <p>Uzaktan Eğitim Uygulama ve Araştırma Merkezi</p>
+                    </div>
+                    <div class="publication-item">
+                        <p><strong>Bölüm Başkanı</strong> (2018-2020)</p>
+                        <p>Bilgisayar ve Öğretim Teknolojileri Eğitimi Bölümü</p>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <a href="cv.pdf" class="download-btn" download>
+                            <i class="fas fa-download"></i> CV'yi İndir (PDF)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Yayınlar Bölümü -->
+    <section id="publications" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Yayınlar</h2>
+            
+            <h3>Son Yayınlar</h3>
+            <div class="publication-item">
+                <p><strong>The Effect of Math-Supported Introductory Programming Education on Computational Thinking</strong></p>
+                <p>2024</p>
+                <a href="https://avesis.omu.edu.tr/polat.sendurur/yayinlar" class="download-btn" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> Detaylar
+                </a>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="https://avesis.omu.edu.tr/polat.sendurur/yayinlar" class="download-btn" target="_blank">
+                    <i class="fas fa-book"></i> Tüm Yayınları Görüntüle
+                </a>
+            </div>
+            
+            <h3 class="mt-4">Projeler</h3>
+            <div class="publication-item">
+                <p><strong>ECER 2017: Reforming Education and the Imperative of Constant Change</strong></p>
+                <p>Ambivalent roles of policy and the role of educational research (2017-2023)</p>
+                <a href="https://avesis.omu.edu.tr/polat.sendurur/projeler" class="download-btn" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> Proje Detayları
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ders Materyalleri Bölümü -->
+    <section id="materials" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Ders Materyalleri</h2>
+            
+            <div class="course-item">
+                <h4>Ders Adı - Materyal Listesi</h4>
+                <ul class="list-unstyled">
+                    <li class="mb-3">
+                        <a href="sunum.pdf" class="download-btn" download>
+                            <i class="fas fa-file-powerpoint"></i> Ders Sunumu 1
+                        </a>
+                    </li>
+                    <li class="mb-3">
+                        <a href="notlar.pdf" class="download-btn" download>
+                            <i class="fas fa-file-pdf"></i> Ders Notları
+                        </a>
+                    </li>
+                    <li class="mb-3">
+                        <a href="https://www.youtube.com/watch?v=video-id" class="download-btn" target="_blank">
+                            <i class="fab fa-youtube"></i> Video Ders Kaydı
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ana Sayfa ve Hakkımda Bölümü -->
+    <section id="home" class="profile-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center">
+                    <img src="profil_foto.jpg" alt="Doç. Dr. Polat ŞENDURUR" class="profile-image">
+                </div>
+                <div class="col-md-8">
+                    <h1 class="section-title">Doç. Dr. Polat ŞENDURUR</h1>
+                    <p class="lead">Eğitim Fakültesi<br>Bilgisayar ve Öğretim Teknolojileri Eğitimi Bölümü</p>
+                    <p>Ondokuz Mayıs Üniversitesi Eğitim Fakültesi BÖTE Bölümü öğretim üyesiyim. Uzaktan Eğitim Uygulama ve Araştırma Merkezi Müdür Yardımcısı olarak görev yapmaktayım. Araştırma alanlarım arasında programlama eğitimi, bilgi işlemsel düşünme ve öğretim teknolojileri yer almaktadır.</p>
+                    <div class="mt-4">
+                        <a href="mailto:polat.sendurur@omu.edu.tr" class="me-3">
+                            <i class="fas fa-envelope"></i> polat.sendurur@omu.edu.tr
+                        </a>
+                        <a href="https://avesis.omu.edu.tr/polat.sendurur" class="me-3" target="_blank">
+                            <i class="fas fa-user-graduate"></i> AVESİS
+                        </a>
+                        <a href="https://scholar.google.com" class="me-3" target="_blank">
+                            <i class="fab fa-google-scholar"></i> Google Scholar
+                        </a>
+                        <a href="https://www.researchgate.net" class="me-3" target="_blank">
+                            <i class="fab fa-researchgate"></i> ResearchGate
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <p>&copy; 2024 Doç. Dr. Polat ŞENDURUR. Tüm hakları saklıdır.</p>
+            <div class="social-links">
+                <a href="#" class="text-white me-3"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-white"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS ve Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+</body>
+</html>

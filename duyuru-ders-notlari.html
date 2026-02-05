@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veri Bilimi Ders Notları - Duyuru Detayı</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary-color: #1a237e;
+            --secondary-color: #283593;
+            --accent-color: #2962ff;
+            --text-color: #2c3e50;
+            --bg-light: #f5f7fa;
+            --bg-white: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            line-height: 1.7;
+            background-color: var(--bg-light);
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+            font-size: 1.4rem;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            padding: 8px 15px !important;
+        }
+
+        .announcement-header {
+            background: linear-gradient(135deg, var(--bg-white) 0%, var(--bg-light) 100%);
+            padding: 60px 0;
+            margin-bottom: 40px;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .announcement-title {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .announcement-meta {
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .announcement-content {
+            background: var(--bg-white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        .download-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 40px;
+            border-radius: 20px;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .download-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .download-btn:hover {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .related-content {
+            background: var(--bg-white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .related-item {
+            padding: 15px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+            margin-bottom: 15px;
+        }
+
+        .related-item:hover {
+            background: var(--bg-light);
+            transform: translateX(5px);
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 30px 0;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigasyon -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="akademik-websitesi.html">Doç. Dr. Polat ŞENDURUR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="akademik-websitesi.html">Ana Sayfa</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Duyuru Başlığı -->
+    <header class="announcement-header">
+        <div class="container">
+            <span class="badge bg-primary mb-3">Yeni Doküman</span>
+            <h1 class="announcement-title">Veri Bilimi Ders Notları - Hafta 10</h1>
+            <div class="announcement-meta">
+                <i class="fas fa-calendar-alt me-2"></i> 15 Mart 2024
+                <span class="mx-3">|</span>
+                <i class="fas fa-folder me-2"></i> Machine Learning
+            </div>
+        </div>
+    </header>
+
+    <!-- Ana İçerik -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <!-- Duyuru İçeriği -->
+                <div class="announcement-content">
+                    <h2>Machine Learning Konusu - Hafta 10</h2>
+                    <p class="lead">Bu haftaki ders notlarımızda, makine öğrenmesinin temel kavramları ve uygulama örnekleri yer almaktadır.</p>
+                    
+                    <h3 class="mt-4">Ders İçeriği</h3>
+                    <ul>
+                        <li>Supervised Learning kavramları</li>
+                        <li>Classification ve Regression teknikleri</li>
+                        <li>Model değerlendirme metrikleri</li>
+                        <li>Python ile uygulama örnekleri</li>
+                        <li>Veri ön işleme teknikleri</li>
+                    </ul>
+
+                    <h3 class="mt-4">Önemli Notlar</h3>
+                    <p>Ders notlarıyla birlikte paylaşılan Python notebook'ları ve veri setlerini de incelemeyi unutmayın. Örnekler üzerinde pratik yapmanız önemlidir.</p>
+                </div>
+
+                <!-- İndirme Bölümü -->
+                <div class="download-section">
+                    <h3 class="mb-4">Ders Materyalleri</h3>
+                    <div class="d-flex flex-column gap-3">
+                        <a href="#" class="download-btn">
+                            <i class="fas fa-file-pdf fa-lg"></i>
+                            Ders Notları (PDF)
+                        </a>
+                        <a href="#" class="download-btn">
+                            <i class="fas fa-file-code fa-lg"></i>
+                            Python Notebook
+                        </a>
+                        <a href="#" class="download-btn">
+                            <i class="fas fa-file-archive fa-lg"></i>
+                            Veri Setleri
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Yan Bölüm -->
+            <div class="col-lg-4">
+                <div class="related-content">
+                    <h4 class="mb-4">İlgili Dersler</h4>
+                    <div class="related-item">
+                        <h5>Hafta 9: Veri Ön İşleme</h5>
+                        <p class="mb-0 text-muted">Veri temizleme ve hazırlama teknikleri</p>
+                    </div>
+                    <div class="related-item">
+                        <h5>Hafta 11: Model Optimizasyonu</h5>
+                        <p class="mb-0 text-muted">Hiperparametre ayarlama ve model seçimi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-0">&copy; 2024 Doç. Dr. Polat ŞENDURUR. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+</body>
+</html>

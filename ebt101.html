@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EBT101 - Temel Bilgi ve İletişim Teknolojileri Uygulamaları</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--primary-color);
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand, .nav-link {
+            color: white !important;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        .course-header {
+            background-color: #f8f9fa;
+            padding: 40px 0;
+            margin-bottom: 30px;
+        }
+
+        .course-content {
+            margin-bottom: 40px;
+        }
+
+        .week-card {
+            border-left: 3px solid var(--accent-color);
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .resource-card {
+            border: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .download-btn {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .download-btn:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .practical-exercise {
+            background-color: #e8f4f8;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigasyon -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="akademik-websitesi.html">Doç. Dr. Polat ŞENDURUR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="akademik-websitesi.html#home">Ana Sayfa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="akademik-websitesi.html#courses">Dersler</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Ders Başlığı -->
+    <header class="course-header">
+        <div class="container">
+            <span class="badge bg-info mb-2">Lisans</span>
+            <h1 class="section-title">EBT101 - Temel Bilgi ve İletişim Teknolojileri Uygulamaları</h1>
+            <div class="row">
+                <div class="col-md-8">
+                    <p class="lead">Temel bilgisayar becerileri, ofis uygulamaları ve dijital iletişim araçlarının etkin kullanımını öğreten temel bir derstir.</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5><i class="fas fa-info-circle"></i> Ders Bilgileri</h5>
+                            <ul class="list-unstyled">
+                                <li><strong>Dönem:</strong> Güz</li>
+                                <li><strong>Kredi:</strong> 3</li>
+                                <li><strong>Ders Saati:</strong> 4 (2 Teori + 2 Uygulama)</li>
+                                <li><strong>Önkoşul:</strong> Yok</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Ders İçeriği -->
+    <section class="course-content">
+        <div class="container">
+            <h2 class="section-title">Ders İçeriği</h2>
+            
+            <!-- Haftalık Program -->
+            <div class="weeks mb-5">
+                <div class="week-card">
+                    <h4>Hafta 1: Temel Bilgisayar Kavramları</h4>
+                    <p>Konu 1: Donanım ve yazılım bileşenleri</p>
+                    <p>Konu 2: İşletim sistemleri ve dosya yönetimi</p>
+                    <div class="practical-exercise">
+                        <h5><i class="fas fa-laptop-code"></i> Uygulama</h5>
+                        <p>Windows/macOS dosya sistemi organizasyonu ve temel komutlar</p>
+                    </div>
+                    <div class="video-section mb-3">
+                        <h5 class="mb-3"><i class="fas fa-video"></i> Ders Videosu</h5>
+                        <div class="ratio ratio-16x9 mb-3">
+                            <iframe src="https://drive.google.com/file/d/VIDEO_ID/preview" allowfullscreen allow="autoplay" class="rounded"></iframe>
+                        </div>
+                        <a href="#" class="download-btn"><i class="fab fa-google-drive"></i> Drive'da Aç</a>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 2: Microsoft Word</h4>
+                    <p>Konu 1: Temel metin düzenleme ve formatlar</p>
+                    <p>Konu 2: Sayfa düzeni ve stil kullanımı</p>
+                    <div class="practical-exercise">
+                        <h5><i class="fas fa-laptop-code"></i> Uygulama</h5>
+                        <p>Profesyonel rapor hazırlama</p>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 3: Microsoft Excel I</h4>
+                    <p>Konu 1: Temel Excel arayüzü ve veri girişi</p>
+                    <p>Konu 2: Formül ve fonksiyonlar</p>
+                    <div class="practical-exercise">
+                        <h5><i class="fas fa-laptop-code"></i> Uygulama</h5>
+                        <p>Temel hesaplama ve veri analizi</p>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 4: Microsoft Excel II</h4>
+                    <p>Konu 1: Grafikler ve veri görselleştirme</p>
+                    <p>Konu 2: Pivot tablolar</p>
+                    <div class="practical-exercise">
+                        <h5><i class="fas fa-laptop-code"></i> Uygulama</h5>
+                        <p>Veri analizi ve raporlama</p>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 5: Microsoft PowerPoint I</h4>
+                    <p>Konu 1: Slayt tasarımı ve düzenleme</p>
+                    <p>Konu 2: Animasyonlar ve geçişler</p>
+                    <div class="practical-exercise">
+                        <h5><i class="fas fa-laptop-code"></i> Uygulama</h5>
+                        <p>Etkili sunum hazırlama</p>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 6: Microsoft PowerPoint II</h4>
+                    <p>Konu 1: Multimedya içerik ekleme</p>
+                    <p>Konu 2: İnteraktif sunum teknikleri</p>
+                    <div class="practical-exercise">
+                        <h5><i class="fas fa-laptop-code"></i> Uygulama</h5>
+                        <p>İnteraktif sunum hazırlama</p>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 7: İnternet ve Web Teknolojileri</h4>
+                    <p>Konu 1: Web tarayıcıları ve arama motorları</p>
+                    <p>Konu 2: Online araştırma teknikleri</p>
+                    <div class="practical-exercise">
+                        <h5><i class="fas fa-laptop-code"></i> Uygulama</h5>
+                        <p>Etkili web araştırması</p>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 8: Ara Sınav Haftası</h4>
+                    <p>Teorik ve uygulamalı sınav</p>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 9: E-posta Yönetimi</h4>
+                    <p>Konu 1: E-posta hesap yönetimi</p>
+                    <p>Konu 2: Profesyonel e-posta yazımı</p>
+                    <div class="practical-exercise">
+                        <h5><i class="fas fa-laptop-code"></i> Uygulama</h5>
+                        <p>E-posta organizasyonu</p>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 10: Bulut Teknolojileri</h4>
+                    <p>Konu 1: Google Drive kullanımı</p>
+                    <p>Konu 2: OneDrive ve dosya paylaşımı</p>
+                    <div class="practical-exercise">
+                        <h5><i class="fas fa-laptop-code"></i> Uygulama</h5>
+                        <p>Bulut depolama yönetimi</p>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 11: Çevrimiçi İşbirliği Araçları</h4>
+                    <p>Konu 1: Google Docs ve Office Online</p>
+                    <p>Konu 2: Video konferans araçları</p>
+                    <div class="practical-exercise">
+                        <h5><i class="fas fa-laptop-code"></i> Uygulama</h5>
+                        <p>Online döküman hazırlama</p>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 12: Dijital Güvenlik</h4>
+                    <p>Konu 1: Güvenli internet kullanımı</p>
+                    <p>Konu 2: Veri yedekleme ve koruma</p>
+                    <div class="practical-exercise">
+                        <h5><i class="fas fa-laptop-code"></i> Uygulama</h5>
+                        <p>Güvenlik ayarları yapılandırma</p>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 13: Mobil Uygulamalar</h4>
+                    <p>Konu 1: Mobil ofis uygulamaları</p>
+                    <p>Konu 2: Mobil verimlilik araçları</p>
+                    <div class="practical-exercise">
+                        <h5><i class="fas fa-laptop-code"></i> Uygulama</h5>
+                        <p>Mobil uygulama kullanımı</p>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <h4>Hafta 14: Final Projesi</h4>
+                    <p>Konu 1: Proje sunumları</p>
+                    <p>Konu 2: Dönem değerlendirmesi</p>
+                    <div class="practical-exercise">
+                        <h5><i class="fas fa-laptop-code"></i> Uygulama</h5>
+                        <p>Final projesi sunumu</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Değerlendirme -->
+            <h2 class="section-title">Değerlendirme</h2>
+            <div class="card mb-5">
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Ara Sınav
+                            <span class="badge bg-info rounded-pill">25%</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Final Sınavı
+                            <span class="badge bg-info rounded-pill">35%</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Uygulamalar
+                            <span class="badge bg-info rounded-pill">25%</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Ödevler
+                            <span class="badge bg-info rounded-pill">15%</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Kaynaklar -->
+            <h2 class="section-title">Kaynaklar</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card resource-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Temel Kaynaklar</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">• Microsoft Office 2023 Kullanım Kılavuzu</li>
+                                <li class="mb-2">• Temel Bilgisayar Becerileri (Yazar, 2023)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card resource-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Online Eğitim Platformları</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">• Microsoft Learn</li>
+                                <li class="mb-2">• LinkedIn Learning</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+</body>
+</html>
